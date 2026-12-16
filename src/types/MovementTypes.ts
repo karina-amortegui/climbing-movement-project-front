@@ -29,9 +29,6 @@ export type MovementFormData = {
   movementResearchNotes: string;
   movementExtraNotes: string;
   exampleImages: ExampleImage[];
-  displayName: string;
-  createdAt: Date;
-  updatedAt: Date;
 };
 
 export type MovementFormSectionProps = {
@@ -42,6 +39,8 @@ export type MovementFormSectionProps = {
 export type Movement = MovementFormData & {
   _id: string;
   isFeatured: boolean;
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type MovementDetailProps = {
