@@ -13,7 +13,7 @@ import { MovementDetail } from "./pages/MovementDetail/MovementDetail";
 import { PublicLayout } from "./layouts/PublicLayout";
 import { AdminLayout } from "./layouts/AdminLayout";
 
-// Admin Protection
+// Admin 
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import AdminMenu from "./pages/Admin/AdminMenu";
 import AdminViewMovements from "./pages/Admin/AdminViewMovements";
