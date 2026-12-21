@@ -110,7 +110,7 @@ export const MovementForm = ({ onMovementChange }: MovementFormProps) => {
       movementData.movementStatus !== "needs-review" &&
       movementData.movementStatus !== "published"
     ) {
-      setStatusMessage("Please select Draft or Published.");
+      setStatusMessage("Please select Draft, Needs Review, or Published.");
       return;
     }
 
