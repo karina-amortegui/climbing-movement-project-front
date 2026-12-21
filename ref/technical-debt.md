@@ -1,5 +1,3 @@
-git add docs/technical-debt.md
-
 # Technical Debt Register
 
 ## Purpose
@@ -187,13 +185,13 @@ The goal is to deliver the portfolio release without unnecessary scope expansion
 
 ## Resolved Technical Debt
 
-| ID     | Description                                                     | Status                             |
-| ------ | --------------------------------------------------------------- | ---------------------------------- |
-| TD-012 | Replace direct DOM styling with CSS hover rules                 | Verified                           |
-| TD-013 | Remove unnecessary `any` event types from table header handlers | Resolved                           |
-| TD-014 | Remove unnecessary Fragment from MovementTableHeader            | Resolved                           |
-| TD-015 | Separate dropdown display labels from internal values           | Verified                           |
-| TD-016 | Correct incomplete movement status validation message           | Implemented — verification pending |
+| ID     | Description                                                     | Status   |
+| ------ | --------------------------------------------------------------- | -------- |
+| TD-012 | Replace direct DOM styling with CSS hover rules                 | Verified |
+| TD-013 | Remove unnecessary `any` event types from table header handlers | Resolved |
+| TD-014 | Remove unnecessary Fragment from MovementTableHeader            | Resolved |
+| TD-015 | Separate dropdown display labels from internal values           | Verified |
+| TD-016 | Correct incomplete movement status validation message           | Verified |
 
 ## Deferred MVP Features
 
