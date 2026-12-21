@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { getAdminMovementsList, searchMovements, setFeaturedMovement, type IGetMovementsListPayload } from "../../api/movements/repository";
 import type { Movement } from "../../types/MovementTypes";
-import "./AdminViewMovement.css";
+import "./AdminViewMovements.css";
 
 import { MovementTableHeader } from "./components";
+import { MovementStatus } from "./components";
 
 import { EN } from "../../i18n/resources";
 import useDebounce from "../../hooks/useDebounce";
+import { ArrowLeft, Plus, Search } from "lucide-react";
 
 // handle if someone pressed button twice ( throttle request ) ( disable button press while request is in progress)
 // -- create sleep function ( it will help throttle )
 // add loading state
-
 
 const useGetMovementsList = (payload?: IGetMovementsListPayload) => {
   const [movements, setMovements] = useState<Movement[]>([])
@@ -63,17 +64,13 @@ const useGetMovementsList = (payload?: IGetMovementsListPayload) => {
 
 // }
 
-
-
 export default function AdminViewMovements() {
   // state
   const [featureSetLoading, setFeatureSetLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const [searchKey, setSearchKey] = useState<string>("movementName")
-
+  // for filtering: const [searchKey, setSearchKey] = useState<string>("movementName")
+  const searchKey = "movementName";
   const debouncedSearchTerm = useDebounce(searchTerm)
-
-
 
   // hooks
   const navigate = useNavigate();
@@ -126,8 +123,6 @@ export default function AdminViewMovements() {
     // "Actions"
   ]
 
-
-
   // handlers
   // handles the users's action
   const handleSetFeatured = async (id: string) => {
@@ -156,6 +151,8 @@ export default function AdminViewMovements() {
 
   return (
     <main className="admin-movements">
+
+      {/* HEADER */}
       <div className="admin-movements__header">
         <div>
           <p className="admin-movements__eyebrow">
@@ -172,85 +169,120 @@ export default function AdminViewMovements() {
         </div>
 
         <button
+          type="button"
           className="admin-movements__back"
           onClick={() => navigate(-1)}
-
         >
-          ← Back
+          <ArrowLeft size={16} />
+          Back
         </button>
       </div>
-      {/* filter section */}
-      <div>
-        <select onChange={e => {
-          setSearchKey(e.target.value)
-        }}>
-          <option>movementName</option>
-          <option>other</option>
-        </select>
-        <input
-          value={searchTerm}
-          onChange={e => {
-            setSearchTerm(e.target.value)
-          }}
-        />
-      </div>
-      {error && (
-        <p role="alert" className="admin-movements__error">
-          {error}
-        </p>
-      )}
-      {movements?.length > 0 && movements[0] != null && (
-        <table
-          style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}
+
+      {/* TOOLBAR */}
+      <div className="admin-movements__toolbar">
+        <div className="admin-movements__search">
+          {/* Dropdown Menu
+          <select
+            className="admin-movements__search-select"
+            onChange={e => {
+              setSearchKey(e.target.value)
+            }}>
+            <option value="filters">Filters</option>
+            <option value="movementName">Movement Name</option>
+            <option value="other">Other</option>
+          </select> */}
+          <Search
+            className="admin-movements__search-icon"
+            size={18}
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            className="admin-movements__search-input"
+            placeholder="Search by movement name..."
+            value={searchTerm}
+            onChange={e => {
+              setSearchTerm(e.target.value)
+            }}
+          />
+        </div>
+
+        <Link
+          to="/admin/movements/new"
+          className="admin-movements__create"
         >
-          <thead>
-            <tr>
-              <th>#</th>
-              {TABLE_HEADERS.map((tableHeader, idx) =>
-                <MovementTableHeader
-                  key={`movement-table-header-${idx}`}
-                  headerText={tableHeader.header}
-                  onClick={tableHeader.header !== "Execution" ? async () => {
-                    console.log(`${tableHeader} clicked`)
-                    const movementsList = await getAdminMovementsList({
-                      orderBy: tableHeader.keyName
-                    })
-                    setMovements(movementsList.data)
-                    setResponseData({
-                      currentPage: movementsList.currentPage,
-                      prevPageUrl: movementsList.prevPageUrl,
-                      nextPageUrl: movementsList.nextPageUrl,
-                      totalPages: movementsList.totalPages,
-                      total: movementsList.total,
-                      pageSize: movementsList.pageSize
-                    })
+          <Plus size={18} aria-hidden="true" />
+          New Movement
+        </Link>
+      </div>
 
-                  } : undefined}
-                  onChange={tableHeader.header !== "Execution" ? undefined : async (e) => {
-                    const q = e.target.value !== "Execution" ? {
-                      queryBy: {
-                        movementExecution: e.target.value
-                      }
-                    } : {}
+      {
+        error && (
+          <p role="alert" className="admin-movements__error">
+            {error}
+          </p>
+        )
+      }
 
-                    const movementsList = await getAdminMovementsList(q)
-                    setMovements(movementsList.data)
-                    setResponseData({
-                      currentPage: movementsList.currentPage,
-                      prevPageUrl: movementsList.prevPageUrl,
-                      nextPageUrl: movementsList.nextPageUrl,
-                      totalPages: movementsList.totalPages,
-                      total: movementsList.total,
-                      pageSize: movementsList.pageSize
-                    })
+      {/* TABLE */}
+      <div className="admin-movements__table-container">
+        {
+          movements?.length > 0 && movements[0] != null && (
+            <table
+              style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+                textAlign: 'left'
+              }}
+            >
+              <thead>
+                <tr>
+                  <th>#</th>
+                  {TABLE_HEADERS.map((tableHeader, idx) =>
+                    <MovementTableHeader
+                      key={`movement-table-header-${idx}`}
+                      headerText={tableHeader.header}
+                      onClick={tableHeader.header !== "Execution" ? async () => {
+                        console.log(`${tableHeader} clicked`)
+                        const movementsList = await getAdminMovementsList({
+                          orderBy: tableHeader.keyName
+                        })
+                        setMovements(movementsList.data)
+                        setResponseData({
+                          currentPage: movementsList.currentPage,
+                          prevPageUrl: movementsList.prevPageUrl,
+                          nextPageUrl: movementsList.nextPageUrl,
+                          totalPages: movementsList.totalPages,
+                          total: movementsList.total,
+                          pageSize: movementsList.pageSize
+                        })
 
-                  }}
-                />
-              )}
-              {/* <th>Status</th>
+                      } : undefined}
+                      onChange={tableHeader.header !== "Execution" ? undefined : async (e) => {
+                        const q = e.target.value !== "Execution" ? {
+                          queryBy: {
+                            movementExecution: e.target.value
+                          }
+                        } : {}
+
+                        const movementsList = await getAdminMovementsList(q)
+                        setMovements(movementsList.data)
+                        setResponseData({
+                          currentPage: movementsList.currentPage,
+                          prevPageUrl: movementsList.prevPageUrl,
+                          nextPageUrl: movementsList.nextPageUrl,
+                          totalPages: movementsList.totalPages,
+                          total: movementsList.total,
+                          pageSize: movementsList.pageSize
+                        })
+
+                      }}
+                    />
+                  )}
+                  {/* <th>Status</th>
               <th>Featured</th> */}
-              <th>Actions</th>
-              {/* <MovementTableHeader
+                  <th>Actions</th>
+                  {/* <MovementTableHeader
                 headerText="Movement"
                 onClick={() => {
                   console.log("MOVEMENT CLICKED")
@@ -278,46 +310,51 @@ export default function AdminViewMovements() {
                 onClick={() => {
                   console.log("ACTIONS CLICKED")
                 }} /> */}
-            </tr>
-          </thead>
-          <tbody>
-            {movements
-              // .filter(movement => movement.movementName.includes(searchTerm))
-              .map((movement, index) => (
-                <tr key={movement._id} onClick={() => {
-                  console.log("HELLO WORLD")
-                  navigate(`/admin/movements/${movement._id}/edit`)
-                }}>
-                  <td>{(responseData.currentPage - 1) * responseData.pageSize + index + 1}</td>
-                  <td>{movement.movementName}</td>
-                  <td>{movement.movementExecution}</td>
-                  <td>{movement.movementStatus}</td>
-                  <td>{movement.isFeatured ? "Yes" : "No"}</td>
-                  <td>
-                    {movement.isFeatured ? (
-                      <span>Current</span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          handleSetFeatured(movement._id);
-                        }}
-
-                        disabled={featureSetLoading}
-
-                      >
-                        Set Featured
-                      </button>
-                    )}
-                    {/* TODO: add buttons to update or delete movement ( row ) */}
-                  </td>
                 </tr>
-              ))}
-          </tbody>
-        </table>
-      )
-      }
+              </thead>
+
+              <tbody>
+                {movements
+                  // .filter(movement => movement.movementName.includes(searchTerm))
+                  .map((movement, index) => (
+                    <tr key={movement._id} onClick={() => {
+                      console.log("HELLO WORLD")
+                      navigate(`/admin/movements/${movement._id}/edit`)
+                    }}>
+                      <td>{(responseData.currentPage - 1) * responseData.pageSize + index + 1}</td>
+                      <td className="admin-movements__movement-name">{movement.movementName}</td>
+                      <td className="admin-movements__execution">{movement.movementExecution}</td>
+                      <td>
+                        <MovementStatus status={movement.movementStatus} />
+                      </td>
+                      <td>{movement.isFeatured ? "Yes" : "No"}</td>
+                      <td>
+                        {movement.isFeatured ? (
+                          <span>Current</span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleSetFeatured(movement._id);
+                            }}
+
+                            disabled={featureSetLoading}
+
+                          >
+                            Set Featured
+                          </button>
+                        )}
+                        {/* TODO: add buttons to update or delete movement ( row ) */}
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          )
+        }
+      </div>
+
       <pre>
         {JSON.stringify(responseData, null, 2)}
       </pre>
@@ -392,7 +429,7 @@ export default function AdminViewMovements() {
           >{">"}</button>
         </span>
       </div>
-    </main>
+    </main >
   )
 }
 

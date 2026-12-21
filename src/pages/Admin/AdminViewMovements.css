@@ -1,0 +1,188 @@
+/* ==============================
+   Page Container
+   ============================== */
+
+.admin-movements {
+  padding-bottom: 3rem;
+}
+
+/* ==============================
+   Page Header
+   ============================== */
+
+.admin-movements__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-movements__eyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--color-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-movements__title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.admin-movements__intro {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+}
+
+.admin-movements__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.admin-movements__back:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ==============================
+   Toolbar
+   ============================== */
+
+.admin-movements__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Search Controls */
+
+.admin-movements__search {
+  position: relative;
+  flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+}
+
+.admin-movements__search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.admin-movements__search-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.admin-movements__search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* New Movement */
+
+.admin-movements__create {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+.admin-movements__create:hover {
+  filter: brightness(0.85);
+}
+
+/* ==============================
+   Movement Table
+   ============================== */
+
+.admin-movements__table-container {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  overflow-x: auto;
+}
+
+.admin-movements table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.admin-movements__movement-name {
+  font-weight: 600;
+}
+
+.admin-movements td.admin-movements__execution {
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+.admin-movements th,
+.admin-movements td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.admin-movements th {
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-movements td {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.admin-movements tbody tr:hover {
+  background: var(--color-surface-raised);
+}
+
+/* ==============================
+   Responsive Styles
+   ============================== */
+
+@media (max-width: 680px) {
+  .admin-movements__header {
+    flex-direction: column-reverse;
+    gap: 1.5rem;
+  }
+}

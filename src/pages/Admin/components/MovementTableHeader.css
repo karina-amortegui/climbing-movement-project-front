@@ -1,0 +1,25 @@
+.movement-table-header__select {
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.movement-table-header__select option {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+/* Sortable Headers */
+
+.movement-table-header--sortable {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+th.movement-table-header--sortable:hover {
+  color: var(--color-primary-soft);
+}

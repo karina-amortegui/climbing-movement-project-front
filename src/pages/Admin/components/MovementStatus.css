@@ -1,0 +1,33 @@
+/* Base Status Styles */
+
+.movement-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.movement-status__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.movement-status--published {
+  color: #75d6a1;
+}
+
+.movement-status--needs-review {
+  color: #e6bf72;
+}
+
+.movement-status--draft {
+  color: #e68080;
+}
+
+.movement-status--unset {
+  color: var(--color-text-muted);
+}

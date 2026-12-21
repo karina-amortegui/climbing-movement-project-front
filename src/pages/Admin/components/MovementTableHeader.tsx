@@ -1,50 +1,29 @@
-//  <th
-//               onMouseEnter={handleMouseEnter}
-//               onMouseLeave={handleMouseLeave}
-//               onClick={() => {
-//                 console.log("HELLO WORLD")
-//               }}>Movement</th>
-import { Fragment, type ChangeEventHandler } from "react";
+import type { ChangeEventHandler } from "react";
+import "./MovementTableHeader.css";
 
-interface IMovementTableHeader {
+type MovementTableHeaderProps = {
   headerText: string
   onClick?: () => void
-  onChange?: ChangeEventHandler<HTMLSelectElement, HTMLSelectElement>
+  onChange?: ChangeEventHandler<HTMLSelectElement>
 }
 
-export default function MovementTableHeader({ headerText, onClick, onChange }: IMovementTableHeader) {
-  const handleMouseEnter = (e: any) => {
-    e.currentTarget.style.cursor = 'pointer';
-    e.currentTarget.style.color = "#074666";
-  };
-
-  const handleMouseLeave = (e: any) => {
-    e.currentTarget.style.cursor = 'default';
-    e.currentTarget.style.color = "#00f5ff";
-  };
-
+export default function MovementTableHeader({ headerText, onClick, onChange }: MovementTableHeaderProps) {
   return (
-    <Fragment>
-      <th
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={onClick}>
-        {headerText === "Execution" ? (
-          <select onChange={onChange}>
-            <option>{headerText}</option>
-            <option>static</option>
-            <option>dynamic</option>
-          </select>
-        ) : headerText}
-
-      </th>
-      {/* {headerText === "Execution" && (
-
-        <select>
-          <option>A</option>
-          <option>B</option>
+    <th
+      className={`movement-table-header${onClick ? " movement-table-header--sortable" : ""}`}
+      onClick={onClick}
+    >
+      {headerText === "Execution" ? (
+        <select
+          className="movement-table-header__select"
+          aria-label="Filter by execution type"
+          onChange={onChange}
+        >
+          <option value="Execution">Execution</option>
+          <option value="static">Static</option>
+          <option value="dynamic">Dynamic</option>
         </select>
-      )} */}
-    </Fragment>
+      ) : headerText}
+    </th>
   )
 }
