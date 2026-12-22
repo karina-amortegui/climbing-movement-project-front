@@ -9,7 +9,7 @@ import { MovementStatus } from "./components";
 
 import { EN } from "../../i18n/resources";
 import useDebounce from "../../hooks/useDebounce";
-import { ArrowLeft, Plus, Search } from "lucide-react";
+import { ArrowLeft, Plus, Search, Star } from "lucide-react";
 
 // handle if someone pressed button twice ( throttle request ) ( disable button press while request is in progress)
 // -- create sleep function ( it will help throttle )
@@ -68,6 +68,7 @@ export default function AdminViewMovements() {
   // state
   const [featureSetLoading, setFeatureSetLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
+  const [orderBy, setOrderBy] = useState<string>("createdAt");
   // for filtering: const [searchKey, setSearchKey] = useState<string>("movementName")
   const searchKey = "movementName";
   const debouncedSearchTerm = useDebounce(searchTerm)
@@ -147,7 +148,6 @@ export default function AdminViewMovements() {
   // if (!movements.length) {
   //   return (<div>loading</div>)
   // }
-
 
   return (
     <main className="admin-movements">
@@ -244,6 +244,9 @@ export default function AdminViewMovements() {
                       headerText={tableHeader.header}
                       onClick={tableHeader.header !== "Execution" ? async () => {
                         console.log(`${tableHeader} clicked`)
+
+                        setOrderBy(tableHeader.keyName);
+
                         const movementsList = await getAdminMovementsList({
                           orderBy: tableHeader.keyName
                         })
@@ -317,34 +320,41 @@ export default function AdminViewMovements() {
                 {movements
                   // .filter(movement => movement.movementName.includes(searchTerm))
                   .map((movement, index) => (
-                    <tr key={movement._id} onClick={() => {
-                      console.log("HELLO WORLD")
-                      navigate(`/admin/movements/${movement._id}/edit`)
-                    }}>
+                    <tr key={movement._id}>
                       <td>{(responseData.currentPage - 1) * responseData.pageSize + index + 1}</td>
-                      <td className="admin-movements__movement-name">{movement.movementName}</td>
+                      <td className="admin-movements__movement-name">
+                        <Link
+                          to={`/movements/${movement._id}`}
+                          className="admin-movements__movement-link"
+                        >
+                          {movement.movementName}
+                        </Link>
+                      </td>
                       <td className="admin-movements__execution">{movement.movementExecution}</td>
                       <td>
                         <MovementStatus status={movement.movementStatus} />
                       </td>
-                      <td>{movement.isFeatured ? "Yes" : "No"}</td>
                       <td>
-                        {movement.isFeatured ? (
-                          <span>Current</span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              handleSetFeatured(movement._id);
-                            }}
+                        <button
+                          type="button"
+                          className="admin-movements__featured-button"
+                          onClick={() => handleSetFeatured(movement._id)}
+                          disabled={featureSetLoading || movement.isFeatured}
+                          aria-label={
+                            movement.isFeatured
+                              ? `${movement.movementName} is currently featured`
+                              : `Set ${movement.movementName} as featured`
+                          }
+                        >
+                          <Star
+                            size={20}
+                            fill={movement.isFeatured ? "currentColor" : "none"}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </td>
 
-                            disabled={featureSetLoading}
-
-                          >
-                            Set Featured
-                          </button>
-                        )}
+                      <td>
                         {/* TODO: add buttons to update or delete movement ( row ) */}
                       </td>
                     </tr>
@@ -371,6 +381,7 @@ export default function AdminViewMovements() {
             onClick={async () => {
               const movementsList = await getAdminMovementsList({
                 currentPage: responseData.currentPage - 1,
+                orderBy,
               });
               setMovements(movementsList.data)
               setResponseData({
@@ -392,6 +403,7 @@ export default function AdminViewMovements() {
               <button onClick={async () => {
                 const movementsList = await getAdminMovementsList({
                   currentPage: page + 1,
+                  orderBy,
                 });
                 setMovements(movementsList.data);
                 setResponseData({
@@ -415,6 +427,7 @@ export default function AdminViewMovements() {
             onClick={async () => {
               const movementsList = await getAdminMovementsList({
                 currentPage: responseData.currentPage + 1,
+                orderBy,
               });
               setMovements(movementsList.data)
               setResponseData({
