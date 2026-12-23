@@ -69,6 +69,7 @@ export default function AdminViewMovements() {
   const [featureSetLoading, setFeatureSetLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [orderBy, setOrderBy] = useState<string>("createdAt");
+  const [executionFilter, setExecutionFilter] = useState<string>("")
   // for filtering: const [searchKey, setSearchKey] = useState<string>("movementName")
   const searchKey = "movementName";
   const debouncedSearchTerm = useDebounce(searchTerm)
@@ -248,8 +249,14 @@ export default function AdminViewMovements() {
                         setOrderBy(tableHeader.keyName);
 
                         const movementsList = await getAdminMovementsList({
-                          orderBy: tableHeader.keyName
-                        })
+                          orderBy: tableHeader.keyName,
+                          ...(executionFilter ? {
+                            queryBy: {
+                              movementExecution: executionFilter
+                            }
+                          } : {}),
+                        });
+
                         setMovements(movementsList.data)
                         setResponseData({
                           currentPage: movementsList.currentPage,
@@ -262,13 +269,16 @@ export default function AdminViewMovements() {
 
                       } : undefined}
                       onChange={tableHeader.header !== "Execution" ? undefined : async (e) => {
+                        setExecutionFilter(e.target.value !== "Execution" ? e.target.value : "");
                         const q = e.target.value !== "Execution" ? {
                           queryBy: {
                             movementExecution: e.target.value
                           }
                         } : {}
 
-                        const movementsList = await getAdminMovementsList(q)
+                        const movementsList = await getAdminMovementsList({
+                          ...q, orderBy
+                        });
                         setMovements(movementsList.data)
                         setResponseData({
                           currentPage: movementsList.currentPage,
@@ -382,7 +392,13 @@ export default function AdminViewMovements() {
               const movementsList = await getAdminMovementsList({
                 currentPage: responseData.currentPage - 1,
                 orderBy,
+                ...(executionFilter ? {
+                  queryBy: {
+                    movementExecution: executionFilter
+                  }
+                } : {}),
               });
+
               setMovements(movementsList.data)
               setResponseData({
                 currentPage: movementsList.currentPage,
@@ -404,6 +420,11 @@ export default function AdminViewMovements() {
                 const movementsList = await getAdminMovementsList({
                   currentPage: page + 1,
                   orderBy,
+                  ...(executionFilter ? {
+                    queryBy: {
+                      movementExecution: executionFilter
+                    }
+                  } : {}),
                 });
                 setMovements(movementsList.data);
                 setResponseData({
@@ -428,7 +449,13 @@ export default function AdminViewMovements() {
               const movementsList = await getAdminMovementsList({
                 currentPage: responseData.currentPage + 1,
                 orderBy,
+                ...(executionFilter ? {
+                  queryBy: {
+                    movementExecution: executionFilter
+                  }
+                } : {}),
               });
+
               setMovements(movementsList.data)
               setResponseData({
                 currentPage: movementsList.currentPage,
@@ -437,7 +464,7 @@ export default function AdminViewMovements() {
                 totalPages: movementsList.totalPages,
                 total: movementsList.total,
                 pageSize: movementsList.pageSize
-              })
+              });
             }}
           >{">"}</button>
         </span>
