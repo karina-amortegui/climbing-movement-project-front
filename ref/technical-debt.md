@@ -208,3 +208,27 @@ These items represent deferred functionality rather than technical debt.
 - Do not mark an issue as resolved until its resolution has been verified.
 - Review outstanding technical debt before each release.
 - Maintain this document through Git version control.
+
+### Refactor Admin Movement API Query Construction
+
+**Priority:** Medium
+
+**Location:** `src/api/movements/repository.ts`
+
+**Current issues:**
+
+- Query parameters are constructed through manual string concatenation.
+- Only the first property of `queryBy` is processed.
+- Filtering parameters lack specific TypeScript types.
+- Pagination produces redundant query parameters.
+- `nextOrPrev` has no dedicated implementation.
+- Non-null assertions are used without runtime validation.
+
+**Proposed solution:**
+
+- Use strongly typed query parameters.
+- Extract payload properties explicitly using object destructuring.
+- Use `URLSearchParams` to construct and encode query strings.
+- Support multiple simultaneous filters.
+- Remove unused and redundant parameters.
+- Verify sorting, filtering, and pagination behavior after refactoring.
