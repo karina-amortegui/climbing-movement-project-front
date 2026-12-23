@@ -9,7 +9,7 @@ import { MovementStatus } from "./components";
 
 import { EN } from "../../i18n/resources";
 import useDebounce from "../../hooks/useDebounce";
-import { ArrowLeft, Plus, Search, Star } from "lucide-react";
+import { ArrowLeft, Plus, Search, Star, Pencil, Trash } from "lucide-react";
 
 // handle if someone pressed button twice ( throttle request ) ( disable button press while request is in progress)
 // -- create sleep function ( it will help throttle )
@@ -366,6 +366,13 @@ export default function AdminViewMovements() {
 
                       <td>
                         {/* TODO: add buttons to update or delete movement ( row ) */}
+                        <Link
+                          to={`/admin/movements/${movement._id}/edit`}
+                          className="admin-movements__edit-link"
+                          aria-label={`Edit ${movement.movementName}`}
+                        >
+                          <Pencil size={18} aria-hidden="true" />
+                        </Link>
                       </td>
                     </tr>
                   ))}

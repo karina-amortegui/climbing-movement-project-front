@@ -230,6 +230,23 @@
   cursor: default;
 }
 
+/* Actions column */
+
+.admin-movements__edit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  color: inherit;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.admin-movements__edit-link:hover {
+  background-color: rgba(128, 128, 128, 0.25);
+}
+
 /* ==============================
    Responsive Styles
    ============================== */
