@@ -374,6 +374,17 @@ export default function AdminViewMovements() {
                           <Pencil size={18} aria-hidden="true" />
                         </Link>
                       </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="admin-movements__delete-button"
+                        // onClick={() =>
+                        >
+                          <Trash
+                            size={20}
+                          />
+                        </button>
+                      </td>
                     </tr>
                   ))}
               </tbody>
