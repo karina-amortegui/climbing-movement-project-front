@@ -21,6 +21,8 @@ import AdminViewMovements from "./pages/Admin/AdminViewMovements";
 import { ReLoginModal } from "./pages/Login/ReLoginModal";
 import TOS from "./pages/TOS";
 
+const ciTest: number = "intentional error";
+
 export const App = () => {
   const [movementRefreshKey, setMovementRefreshKey] = useState(0);
   const [showReLogin, setShowReLogin] = useState(false);
